@@ -7295,16 +7295,6 @@ bool DB_StoreSubDeviceItem(const Resource *sub, ResourceItem *item)
                     return true; // hmm could be skipped all together?
                 }
             }
-            else
-            {
-                // only update 'value' and 'timestamp' every 10 minutes if changed
-                // TODO(mpi): extend the item descriptor to specify storage intervals
-                // we don't need to write the DB for rapid changing values
-                if (item->descriptor().suffix[0] == 's' && dt < storeDelay) // state/*
-                {
-                    return true;
-                }
-            }
         }
     }
 
